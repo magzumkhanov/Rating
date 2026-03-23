@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Админ панель</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+<div class="container mt-5">
+    <h1 class="mb-4">🔧 Админ панель</h1>
+
+    <!-- Форма добавления матча -->
+    <form method="POST" class="row g-3 mb-4">
+        <input type="hidden" name="action" value="add_match">
+        <div class="col-md-3">
+            <input type="password" name="password" class="form-control" placeholder="Пароль" required>
+        </div>
+        <div class="col-md-3">
+            <input name="player1" class="form-control" placeholder="Игрок 1" required>
+        </div>
+        <div class="col-md-3">
+            <input name="player2" class="form-control" placeholder="Игрок 2" required>
+        </div>
+        <div class="col-md-2">
+            <select name="result" class="form-control">
+                <option value="1">Победа Игрока 1</option>
+                <option value="0">Победа Игрока 2</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-success w-100">Добавить</button>
+        </div>
+    </form>
+
+    <h2>Список игроков</h2>
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Имя</th>
+                <th>Рейтинг</th>
+                <th>Игры</th>
+                <th>Winrate</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in players %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.rating|round(1) }}</td>
+                <td>{{ p.games }}</td>
+                <td>{{ p.winrate }}%</td>
+                <td>
+                    <!-- Форма удаления -->
+                    <form method="POST" style="display:inline">
+                        <input type="hidden" name="action" value="delete_player">
+                        <input type="hidden" name="delete_name" value="{{ p.name }}">
+                        <input type="hidden" name="password" value="12345"> <!-- пароль админа -->
+                        <button class="btn btn-danger btn-sm">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-secondary mt-3">На сайт</a>
+</div>
+</body>
+</html>

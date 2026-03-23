@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Рейтинг игроков</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">🏆 Рейтинг игроков</h1>
+
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Имя</th>
+                <th>Рейтинг</th>
+                <th>Игры</th>
+                <th>Winrate</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in players %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><a href="/player/{{ p.name }}" class="text-info">{{ p.name }}</a></td>
+                <td>{{ p.rating|round(1) }}</td>
+                <td>{{ p.games }}</td>
+                <td>{{ p.winrate }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="text-center mt-4">⚠️ Рейтинг менять может только админ</p>
+</div>
+
+</body>
+</html>
