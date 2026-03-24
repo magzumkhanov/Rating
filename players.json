@@ -1,0 +1,42 @@
+{
+  "bot": {
+    "rating": 140,
+    "games": 2,
+    "wins": 1,
+    "losses": 1,
+    "history": [
+      {
+        "opponent": "Bot2",
+        "result": "win",
+        "rating": 150,
+        "date": "2026-03-23 20:32"
+      },
+      {
+        "opponent": "Bot2",
+        "result": "loss",
+        "rating": 140,
+        "date": "2026-03-24 02:36"
+      }
+    ]
+  },
+  "Bot2": {
+    "rating": 140,
+    "games": 2,
+    "wins": 1,
+    "losses": 1,
+    "history": [
+      {
+        "opponent": "bot",
+        "result": "loss",
+        "rating": 90,
+        "date": "2026-03-23 20:32"
+      },
+      {
+        "opponent": "bot",
+        "result": "win",
+        "rating": 140,
+        "date": "2026-03-24 02:36"
+      }
+    ]
+  }
+}
